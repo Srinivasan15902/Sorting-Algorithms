@@ -1,0 +1,123 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <algorithm>
+using namespace std;
+
+
+void bubbleSort(vector<int> &arr) {
+	int n = arr.size();
+	for (int i = 0; i < n-1; i++){
+		bool swapped = false;
+		for (int j = 0; j < n-i-1 ; j++) {
+			if (arr[j] > arr[j+1]) {
+				swap(arr[j], arr[j + 1]);
+				swapped = true;
+			}
+		}
+		if (swapped == false)
+			break;
+	}
+}
+
+void selectionSort(vector<int>& arr) {
+	int n = arr.size();
+	for (int i = 0; i < n - 1; i++) {
+		int mini = i;
+		for (int j = i + 1; j < n; j++) {
+			if (arr[j] < arr[mini]) {
+				mini = j;
+				swap(arr[mini], arr[i]);
+			}
+		}
+	}
+
+}
+
+void insertionSort(vector<int>& arr) {
+	int n = arr.size();
+	for (int i = 0; i < n; i++) {
+		int j = i;
+		while (j > 0 && arr[j] < arr[j -1]) {
+			swap(arr[j], arr[j - 1]);
+			j--;
+		}
+	}
+}
+
+void merge(vector<int> &arr, int low, int mid, int high) {
+	int left = low;
+	int right = mid + 1;
+	vector<int> ans;
+	ans.reserve(high - low + 1);
+	while (left <= mid && right <= high) {
+		if (arr[left] < arr[right]) {
+			ans.push_back(arr[left++]);
+		}
+		else {
+			ans.push_back(arr[right++]);
+
+		}
+	}
+
+	while (left <= mid) {
+		ans.push_back(arr[left++]);
+	}
+	while (right <= high) {
+		ans.push_back(arr[right++]);
+	}
+	for (int i = low; i <= high; i++) {
+		arr[i] = ans[i - low];
+	}
+
+}
+void mergeSort(vector<int>& arr, int low, int high) {
+	if (low >= high) {
+		return;
+	}
+	int mid = (low + high) / 2;
+	mergeSort(arr, low, mid);
+	mergeSort(arr, mid+1, high);
+	merge(arr, low, mid, high);
+}
+
+int partionNdx(vector<int>& arr, int low, int high) {
+	int i = low;
+	int j = high;
+	int pivot = arr[low];
+	while (i < j) {
+		while (arr[i] <= pivot && i <= high - 1) {
+			i++;
+		}
+		while (arr[j] > pivot && j >= low + 1) {
+			j--;
+		}
+		if (i < j) {
+			swap(arr[i], arr[j]);
+		}
+	}
+	swap(arr[low], arr[j]);
+	return j;
+}
+
+void quickSort(vector<int>& arr, int low, int high) {
+	if (low < high) {
+		int pivot = partionNdx(arr, low, high);
+		quickSort(arr, low, pivot);
+		quickSort(arr, pivot + 1, high);
+	}
+	}
+
+
+
+
+int  main() {
+	vector<int> v = { 5,4,3,2,1 };
+	int n = v.size();
+	quickSort(v, 0, n-1);
+	for (auto i : v) {
+		cout << i << " ";
+	}
+	cout.flush();
+	return 0;
+}
